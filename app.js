@@ -5,11 +5,11 @@ const $=i=>document.getElementById(i), TO='team@dncventures.in', calm=matchMedia
 let onBrand=()=>{}, onDrop=()=>{};
 
 /* ---------- Page parts that work without 3D ---------- */
-const C=[['Jonathan Gaming','4.3M','7.64M',4300],['Sharkshe','422K','533K',533],['Mizo Gaming','1.3M','621K',1300],['Nobita Gaming','48.3K','149K',149],['Z-God','333K','811K',811],['SMR Gaming','1M','491K',1000],['DK is Live','15.5K','24K',24],['Dobby is Live','335K','333K',335],['Devilrace Gaming','33.3K','115K',115]];
+const C=[['Campus BAs',3],['Gaming streamers',3],['Instagram creators',2],['Casters and hosts',2],['Cosplayers',1],['Meme pages',1],['Esports pros',2],['Campus influencers',2]];
 const col=['#FF4A12','#DDFF45','#1C0F0A'];
-$('names').innerHTML=C.map(([n,a,b,r],i)=>`<li style="font-size:clamp(17px,${(1.1+Math.log10(r)*.95).toFixed(2)}vw,${Math.round(16+Math.log10(r)*15)}px);background:${col[i%3]};color:${i%3==2?'#FFF6E0':'#1C0F0A'}">${n}<span>${a} IG, ${b} YT</span></li>`).join('');
+$('names').innerHTML=C.map(([n,r],i)=>`<li style="font-size:clamp(18px,${(1.3+r*.55).toFixed(2)}vw,${22+r*12}px);background:${col[i%3]};color:${i%3==2?'#FFF6E0':'#1C0F0A'}">${n}</li>`).join('');
 
-const W=[['what’s a campus takeover','A booth in the middle of a free period. Phones, consoles, something to win.','Proof: Infinix. 53+ campuses, 80,000+ students.','infinix-play'],['we’re not a gaming brand tho','You don’t have to be. You just have to be at the match.','Campus Clash India pulled 13,456 players. Finals were on LAN at IIT Kharagpur.','clash'],['will they actually come to a store','They will if there’s something to film.','MSI did five cities and got 7200+ sign-ups.','msi-group'],['can you get us creators','Big gaming names for hype, campus names for trust. We brief them and track them.','Nine of them are right below.','msi-fan']];
+const W=[['what’s a campus takeover','A booth in the middle of a free period. Phones, consoles, something to win.','Proof: Infinix. 53+ campuses, 80,000+ students.','infinix-play'],['we’re not a gaming brand tho','You don’t have to be. You just have to be at the match.','Campus Clash India pulled 13,456 players. Finals were on LAN at IIT Kharagpur.','clash'],['will they actually come to a store','They will if there’s something to film.','MSI did five cities and got 7200+ sign-ups.','msi-group'],['can you get us creators','We manage our own talent, and we can bring in the right creators for your launch. We brief them and track them.','Our campus BAs are already on the ground.','msi-fan']];
 const chat=i=>{const [q,a,b,im]=W[i];$('chat').innerHTML=`<b>You and DnC</b><p class="me" style="--i:0">${q}</p><p style="--i:1">${a}</p><p style="--i:2">${b}</p><img src="img/${im}.jpg" alt="">`;[...$('pick').children].forEach((x,j)=>x.setAttribute('aria-pressed',i===j))};
 [...$('pick').children].forEach((x,i)=>x.onclick=()=>chat(i));chat(0);
 
