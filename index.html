@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DnC Ventures</title>
+<meta name="claude:search" content="Interactive 3D website for DnC Ventures, a youth marketing agency in India. A crowd of toy students dodges an ad, then runs to a pop-up event with the visitor's brand name on it. Scrolling makes the crowd form shapes for each campaign, followed by photos, services, creators and a brief builder. A second view lists fests, websites, design and tech work. Bright orange, lime and dark brown. Also an agency homepage or portfolio site.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="DnC Ventures gets brands into student life in India: campus events, gaming tournaments, store activations and creators.">
+<link rel="canonical" href="https://dncventures.in/">
+<meta property="og:title" content="They skip ads. Not FOMO.">
+<meta property="og:description" content="Type your brand. Watch the crowd show up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dncventures.in/">
+<meta property="og:image" content="https://dncventures.in/img/share.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FF4A12'/%3E%3Cpath d='M9 6h7c5 0 8 4 8 10s-3 10-8 10H9zm5 5v10h2c2 0 3-2 3-5s-1-5-3-5z' fill='%231C0F0A'/%3E%3C/svg%3E">
+<link rel="preload" href="lib/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* One 3D crowd lives behind the page. See-through sections let it show; solid sections cover it and pause it. */
+@font-face{font-family:Archivo;src:url(lib/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{color-scheme:light;--ink:#1C0F0A;--cream:#FFF6E0;--orange:#FF4A12;--lime:#DDFF45;--pad:max(4vw,18px)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--orange);color:var(--ink);font:17px/1.5 Archivo,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:850;font-stretch:118%;letter-spacing:-.035em;line-height:.98;text-wrap:balance}
+h2{font-size:clamp(38px,min(6.2vw,11vh),100px)}h3{font-size:clamp(24px,2.3vw,34px);letter-spacing:-.02em;line-height:1.08}
+p{margin:0;max-width:56ch}small{display:block;font-size:13.5px;line-height:1.45}img{display:block;max-width:100%}a{color:inherit}
+button,input{font:inherit;color:inherit}:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+#world{position:fixed;inset:0;width:100%;height:100%;z-index:0}main>*{position:relative;z-index:1}
+.solid{padding:clamp(72px,9vw,140px) var(--pad)}
+.b{min-height:50px;border:0;border-radius:99px;padding:0 26px;background:var(--orange);color:var(--ink);font-weight:750;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap;transition:transform .15s}
+.b:hover{transform:translateY(-2px)}.b:active{transform:scale(.96)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+
+<style>
+header{position:fixed;z-index:9;top:14px;left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;pointer-events:none}
+header>*{pointer-events:auto;background:var(--ink);color:var(--cream);border-radius:99px;display:flex;align-items:center}
+header .lg{padding:5px 20px}header img{height:42px;width:auto}header nav{padding:5px 5px 5px 22px;gap:22px;font-weight:600;font-size:15px}
+header nav a{text-decoration:none}header nav a:not(.b){padding:10px 0}header nav a:not(.b):hover{color:var(--lime)}header .b{min-height:42px;padding:0 20px}
+header nav a{white-space:nowrap}header nav [aria-current]{color:var(--lime)}
+@media(max-width:640px){header nav a:not(.b):not(.sk){display:none}header nav{padding-left:18px;gap:16px}}@media(max-width:350px){header .lg{padding:5px 12px}header .b{padding:0 14px}}
+</style>
+<header><a class="lg" href="#top" aria-label="DnC Ventures, home"><img src="img/logo.png" alt="DnC Ventures"></a>
+<nav aria-label="Main"><a href="#work">Work</a><a href="#ways">Main Job</a><a class="sk" href="#other-work">Side Kick</a><a href="#who">Creators</a><a class="b" href="#brief">Send a brief</a></nav></header>
+
+<main id="top">
+<style>
+#hero{height:100svh;min-height:620px;padding:92px var(--pad) 22px;display:flex;flex-direction:column;justify-content:space-between;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#hero .hd{display:flex;justify-content:space-between;gap:32px;align-items:flex-start}#hero h1{font-size:clamp(40px,min(7.6vw,14.5vh),138px)}#hero h1 span{display:block;white-space:nowrap}
+#hero .sub{font-size:clamp(17px,1.5vw,21px);max-width:25ch;margin-top:8px;font-weight:600}
+.dock{align-self:center;width:min(100%,900px);display:grid;gap:10px}
+#say{justify-self:center;background:var(--lime);border-radius:20px 20px 20px 4px;padding:10px 18px;font-weight:650;max-width:100%;text-align:center}
+#drop{background:var(--ink);color:var(--cream);border-radius:30px;padding:9px;display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;margin:0}
+#brand0{background:none;border:0;outline:0;min-height:50px;padding:0 10px 0 18px;font-size:19px;font-weight:650;width:100%;user-select:text;-webkit-user-select:text}#brand0::placeholder{color:#c9b6a6}
+#drop:has(#brand0:focus-visible){outline:3px solid var(--lime);outline-offset:3px}
+.fmt{display:flex;gap:4px;border:0;padding:0;margin:0}.fmt label{cursor:pointer;border-radius:99px;min-height:46px;padding:0 15px;display:flex;align-items:center;font-size:15px;font-weight:600;white-space:nowrap}
+.fmt input{position:absolute;opacity:0;pointer-events:none}.fmt label:has(:checked){background:var(--cream);color:var(--ink)}.fmt label:has(:focus-visible){outline:3px solid var(--lime)}
+.dock small{justify-self:center;background:var(--ink);color:var(--cream);border-radius:99px;padding:3px 14px}
+@media(max-width:760px){#hero{padding-top:84px}#hero .hd{display:block}#hero .sub{margin-top:14px}#hero h1{font-size:clamp(32px,10.7vw,84px)}#drop{grid-template-columns:1fr auto}.fmt{grid-row:2;grid-column:1/-1;justify-content:space-between}.fmt label{padding:0 11px;font-size:14px;flex:1;justify-content:center}}
+</style>
+<section id="hero" data-scene="hero">
+<div class="hd"><h1><span>They skip ads.</span><span>Not FOMO.</span></h1><p class="sub">We get brands into student life: on campus, in the game and on the feed.</p></div>
+<div class="dock"><div id="say" role="status">That board is your ad. Push it through the crowd.</div>
+<form id="drop"><input id="brand0" type="text" maxlength="14" aria-label="Your brand" placeholder="Type your brand" autocomplete="off">
+<fieldset class="fmt" aria-label="Event format"><label><input type="radio" name="fmt" id="f0" value="0" checked>Boss fight</label><label><input type="radio" name="fmt" id="f1" value="1">Hostel wars</label><label><input type="radio" name="fmt" id="f2" value="2">Store raid</label></fieldset>
+<button class="b" type="submit">Drop it</button></form><small>Toy crowd. Not a forecast.</small></div>
+</section>
+
+<style>
+.ch{min-height:165vh;padding:0 var(--pad);pointer-events:none}.ch .st{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center}
+.card{pointer-events:auto;width:min(410px,37vw);background:var(--cream);color:var(--ink);border-radius:26px;overflow:hidden}
+.card img{width:100%;aspect-ratio:16/10;max-height:32vh;object-fit:cover}.card div{padding:20px 24px 24px;display:grid;gap:12px}
+.card strong{font-size:clamp(46px,5vw,74px);line-height:.95;font-weight:900;font-stretch:118%;letter-spacing:-.045em}.card b{font-size:15px}
+.why .st{align-items:flex-start;padding-top:100px;color:var(--cream)}.why .w{display:grid;gap:clamp(12px,2vh,20px)}.why h2{font-size:clamp(36px,min(5.8vw,9.6vh),92px)}.why p{font-size:clamp(17px,1.5vw,21px);max-width:58ch}.why small{opacity:.8}.why em{font-style:normal;color:var(--lime);font-weight:800}
+@media(max-width:760px){.ch .st{align-items:flex-end;padding-bottom:16px}.why .st{align-items:flex-start;padding-top:88px}.card{width:100%;display:grid;grid-template-columns:36% 1fr;border-radius:22px}.card img{height:100%;max-height:none;aspect-ratio:auto}.card div{padding:15px 17px;gap:7px}.card p{font-size:15px;line-height:1.4}.card strong{font-size:40px}.card small{font-size:13px}}
+</style>
+<section class="ch why" data-scene="why"><div class="st"><div class="w"><h2>4.5 crore students. Zero patience.</h2><p>They mute, skip and scroll past almost everything. <em>43% of India’s consumer spending is already driven by Gen Z.</em> So stop interrupting them. Be the thing they run to.</p><small>Sources: AISHE 2023–24, Ministry of Education (higher-education enrolment); Snap Inc. × BCG, 2024.</small></div></div></section>
+<div id="work">
+<section class="ch" data-scene="infinix"><div class="st"><article class="card"><img src="img/infinix-play.jpg" alt="Students watching two players at an Infinix campus booth"><div><b>Infinix Campus Connect</b><strong>80,000+</strong><h3>Free period. Full booth.</h3><p>Students on ground across 53+ campuses. 20,000+ X Club sign-ups and 500+ student-made posts.</p></div></article></div></section>
+<section class="ch" data-scene="arena"><div class="st"><article class="card"><img src="img/arena-team.jpg" alt="The event crew inside the Japan Game Arena"><div><b>Japan Game Arena, Bhubaneswar</b><strong>13,000</strong><h3>People entered the chat.</h3><p>Seven gaming zones, two days, 2,516 Arena Pass registrations.</p><small>Mela! Mela! Anime Japan!! Caravan. Executed by DnC Esports with Playtplus for Anime India. Arena sponsor: Toyota Game India. Footfall is an estimate.</small></div></article></div></section>
+<section class="ch" data-scene="msi"><div class="st"><article class="card"><img src="img/msi-group.jpg" alt="Students giving thumbs up inside an MSI store"><div><b>MSI store activations, five cities</b><strong>7200+</strong><h3>Window shopping, but make it content.</h3><p>Sign-ups from Delhi, Hyderabad, Kochi, Bangalore and Mumbai, plus 150+ pieces of content.</p></div></article></div></section>
+<section class="ch" data-scene="clash"><div class="st"><article class="card"><img src="img/clash.jpg" alt="Finalists and crew around the Campus Clash India trophy"><div><b>Campus Clash India, our own tournament</b><strong>13,456</strong><h3>2,988 squads. One trophy.</h3><p>BGMI players over four months, with grand finals on LAN at IIT Kharagpur. Next season has a spot for your name.</p></div></article></div></section>
+</div>
+
+<style>
+#shots{background:var(--cream);padding-inline:0}#shots .top{padding-inline:var(--pad);display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,56px)}
+.arr{display:flex;gap:8px}.arr button{width:54px;height:54px;border-radius:50%;border:2px solid;background:none;cursor:pointer;font-size:22px}.arr button:hover{background:var(--ink);color:var(--cream)}
+#reel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--pad) 18px;scroll-padding-inline:var(--pad);scrollbar-color:var(--ink) transparent}
+#reel figure{flex:none;margin:0;scroll-snap-align:start;width:min(78vw,540px);display:grid;gap:14px;align-content:start}#reel figure:nth-child(even){width:min(66vw,400px)}
+#reel img{width:100%;height:clamp(300px,36vw,460px);object-fit:cover;border-radius:24px}#reel figcaption b{display:block;font-size:20px;line-height:1.25}
+</style>
+<section class="solid" id="shots"><div class="top"><h2>No stock photos.<br>We were there.</h2><div class="arr"><button type="button" id="prev" aria-label="Previous photo">←</button><button type="button" id="next" aria-label="Next photo">→</button></div></div>
+<div id="reel" tabindex="0" aria-label="Event photos">
+<figure><img src="img/atria-room.jpg" alt="Rows of students at a filmmaking seminar" loading="lazy"><figcaption><b>MSI filmmaking seminar</b>Atria University. A live edit in DaVinci Resolve, MSI laptops by the stage. Photo: Atria University.</figcaption></figure>
+<figure><img src="img/msi-fan.jpg" alt="A student in a red jersey holding an MSI dragon plush" loading="lazy"><figcaption><b>MSI store raid</b>Yes, the dragon plush is real.</figcaption></figure>
+<figure><img src="img/krafton.jpg" alt="Winning teams holding prize cheques" loading="lazy"><figcaption><b>Krafton College Campus Tour</b>BGMI and Real Cricket on campus, with Upthrust Esports.</figcaption></figure>
+<figure><img src="img/arena-pc.jpg" alt="A player at a gaming PC under a Level Up banner" loading="lazy"><figcaption><b>Japan Game Arena</b>Peak rush was 5 to 7 pm, both days.</figcaption></figure>
+<figure><img src="img/infinix-selfie.jpg" alt="Seven friends taking a selfie beside an Infinix banner" loading="lazy"><figcaption><b>Infinix Campus Connect</b>Free period, group selfie, banner included.</figcaption></figure>
+<figure><img src="img/cover.jpg" alt="Three students holding MSI dragon plushies" loading="lazy"><figcaption><b>MSI store raid</b>Real students, real store.</figcaption></figure>
+</div></section>
+
+<style>
+#ways{background:var(--ink);color:var(--cream)}.two{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,6vw,96px);margin-top:clamp(32px,5vw,72px);align-items:start}
+.pick{display:grid}.pick button{all:unset;box-sizing:border-box;cursor:pointer;padding:22px 0;border-top:2px solid #5a463c;display:grid;gap:6px;color:#cdbcae;transition:padding .25s}.pick button:focus-visible{outline:3px solid var(--lime)}
+.pick h3{font-size:clamp(28px,3.6vw,54px)}.pick button:hover{color:var(--cream)}.pick [aria-pressed=true]{color:var(--lime);padding-left:20px}.pick [aria-pressed=true] span{color:var(--cream)}
+.chat{background:var(--cream);color:var(--ink);border-radius:30px;padding:18px;display:grid;gap:10px;align-content:start;min-height:460px}
+.chat>b{display:block;font-weight:750;padding:4px 8px 12px;border-bottom:2px solid #e8dcc2}.chat p{width:fit-content;max-width:84%;padding:12px 17px;border-radius:20px 20px 20px 5px;background:#f0e4c8;animation:pop .35s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(var(--i)*.3s)}
+.chat p.me{justify-self:end;background:var(--orange);border-radius:20px 20px 5px 20px;font-weight:600}.chat img{width:84%;aspect-ratio:16/10;object-fit:cover;border-radius:20px 20px 20px 5px;animation:pop .35s .9s both}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.92)}}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+</style>
+<section class="solid" id="ways"><h2>Four ways into the group chat</h2><div class="two"><div class="pick" id="pick">
+<button type="button" aria-pressed="true"><h3>Campus takeovers</h3><span>Pop-ups, demos and play zones, right where students hang out.</span></button>
+<button type="button" aria-pressed="false"><h3>Game nights</h3><span>BGMI, PS5, VR and LAN finals. Your brand is part of the play.</span></button>
+<button type="button" aria-pressed="false"><h3>Store raids</h3><span>They walk in for the vibe and leave with your product on their story.</span></button>
+<button type="button" aria-pressed="false"><h3>Creator drops</h3><span>Campus creators and big gaming names, briefed and tracked.</span></button>
+</div><div class="chat" id="chat" aria-live="polite"></div></div></section>
+
+<style>
+#who{background:var(--cream)}#names{list-style:none;margin:clamp(28px,4vw,56px) 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+#names li{white-space:nowrap;max-width:100%;border-radius:99px;display:flex;align-items:baseline;gap:.5em;padding:.32em .75em;font-weight:800;font-stretch:112%;letter-spacing:-.02em;line-height:1.15;transition:transform .2s}#names li:hover{transform:rotate(-2deg) scale(1.04)}#names span{white-space:nowrap;font-size:max(14px,.42em);font-weight:600;letter-spacing:0}
+</style>
+<section class="solid" id="who"><h2>We know a guy. Okay, 100+.</h2><p style="margin-top:22px;font-size:20px">A big name for the hype, a campus name for the trust. Bigger pill, bigger reach.</p><ul id="names"></ul><small>Creators we have worked with. Instagram followers and YouTube subscribers, approximate.</small></section>
+
+<style>
+#brief{padding:60vh var(--pad) 24px;pointer-events:none}
+.panel{pointer-events:auto;background:var(--ink);color:var(--cream);border-radius:34px;padding:clamp(22px,3.6vw,52px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,64px);margin:0}
+.panel h2{font-size:clamp(38px,4.8vw,76px)}.l{display:grid;gap:20px;align-content:start}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border:0;padding:0;margin:0}.seg label{cursor:pointer;border:2px solid #5a463c;border-radius:18px;padding:13px 15px;font-weight:750;line-height:1.25}.seg span{display:block;font-weight:450;font-size:14px;margin-top:5px;line-height:1.35}
+.seg input{position:absolute;opacity:0}.seg label:has(:checked){background:var(--lime);color:var(--ink);border-color:var(--lime)}.seg label:has(:focus-visible){outline:3px solid var(--orange)}
+.fs{display:grid;grid-template-columns:1fr 1fr;gap:14px}.fs label{display:grid;gap:6px;font-weight:650;font-size:15px}.fs input{min-height:50px;border:0;border-radius:14px;padding:0 15px;background:#36241c;font-size:16px;width:100%}.fs input::placeholder{color:#bda999}
+#out{background:var(--cream);color:var(--ink);border-radius:24px 24px 5px 24px;padding:22px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:18px}
+.go{display:flex;flex-wrap:wrap;gap:10px}.go .c{background:none;color:var(--cream);border:2px solid}#send{border:0;cursor:pointer;font:inherit}#send[disabled]{opacity:.6}.tel{display:flex;flex-wrap:wrap;gap:6px 26px;font-weight:700;overflow-wrap:anywhere}
+.end{padding-top:22px;border-top:2px solid #36241c;grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:860px){.panel{grid-template-columns:1fr;border-radius:28px}#brief{padding-top:60vh}}@media(max-width:480px){.seg{grid-template-columns:1fr}.fs{grid-template-columns:1fr}}
+</style>
+<section id="brief" data-scene="brief"><form class="panel" id="bf">
+<div class="l"><h2 id="spell">This could be your name.</h2>
+<fieldset class="seg" aria-label="Pick your difficulty"><label><input type="radio" name="mode" id="m1" value="Easy mode (3 campuses, 1 city)" checked>Easy mode<span>3 campuses, 1 city</span></label><label><input type="radio" name="mode" id="m2" value="Hard mode (10 campuses, 2 to 3 cities)">Hard mode<span>10 campuses, 2 to 3 cities</span></label><label><input type="radio" name="mode" id="m3" value="Boss level (25+ campuses)">Boss level<span>25+ campuses, one big finale</span></label></fieldset>
+<div class="fs"><label>Your name<input type="text" id="who0" maxlength="60" autocomplete="name" placeholder="First name is fine"></label><label>Email or phone<input type="text" id="reach" maxlength="80" autocomplete="email" placeholder="So we can reply" required></label><label>Your brand<input type="text" id="brand" maxlength="40" autocomplete="organization" placeholder="Brand name"></label><label>Your city<input type="text" id="city" placeholder="Mumbai, Delhi, all of it"></label><label>Your dates<input type="text" id="when" placeholder="Feb to March"></label><label>A win looks like<input type="text" id="goal" placeholder="Sign-ups, store visits"></label></div></div>
+<div class="l"><div id="out" aria-live="polite"></div><div class="go"><button class="b" id="send" type="submit">Send brief</button><a class="b c" id="mail" href="mailto:team@dncventures.in">Open in email</a><button class="b c" id="copy" type="button">Copy message</button></div><p id="sent" role="status" style="margin:0;font-weight:700;min-height:1.4em"></p><input type="text" id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+<div class="tel"><a href="mailto:team@dncventures.in">team@dncventures.in</a><a href="tel:+916378130528">+91 63781 30528</a></div></div>
+<div class="end"><span>© 2026 DnC Ventures</span><a href="#other-work">Side Kick</a><a href="#top">Back to the crowd</a></div>
+</form></section>
+</main>
+
+<style>
+#more{position:relative;z-index:1;background:var(--cream);min-height:100vh;padding:120px var(--pad) clamp(56px,7vw,110px)}#more[hidden],main[hidden]{display:none}
+#more h1:focus{outline:0}#more h1{font-size:clamp(40px,6.4vw,96px);max-width:13ch}#more .in{font-size:clamp(17px,1.5vw,21px);margin-top:20px;max-width:46ch}
+#more h2{font-size:clamp(30px,3.6vw,52px);margin:clamp(56px,7vw,104px) 0 clamp(20px,2.4vw,32px)}
+.g{display:grid;gap:28px 20px;grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}.g figure{margin:0;display:grid;gap:12px;align-content:start}.g img{width:100%;aspect-ratio:var(--r,16/10);object-fit:cover;border-radius:20px}.g img[src*=cast]{object-position:0 50%}.g img[src*=acid]{object-position:50% 0}.g figcaption{font-size:16px;line-height:1.45}.g figcaption b{display:block;font-size:20px;line-height:1.25;margin-bottom:3px}
+.rows{list-style:none;margin:0;padding:0}.rows li{border-top:2px solid;padding:18px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:6px 28px;align-items:baseline}.rows b{font-size:clamp(20px,2vw,28px);font-weight:800;letter-spacing:-.02em}
+#more .bk{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(56px,7vw,96px)}#more .bk .k{background:var(--ink);color:var(--cream)}
+@media(max-width:860px){.g{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:860px){.g.keep{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}@media(max-width:520px){.g.keep figcaption{font-size:14px}.g.keep b{font-size:15px}.g.keep img{border-radius:14px}.g:not(.keep){grid-template-columns:1fr}.rows li{grid-template-columns:1fr}}
+</style>
+<section id="more" hidden>
+<h1 tabindex="-1" id="moreh">The other tabs we had open</h1><p class="in">Marketing is the main job. This is the rest: fests, shows, websites, design and the odd AI tool.</p>
+<h2>Fests and shows</h2><div class="g" style="--n:2">
+<figure><img src="img/more/gg-arena.jpg" alt="The Good Game India audition arena with a seated crowd and a large screen" loading="lazy"><figcaption><b>Good Game India auditions</b>Planning, campus marketing and crowd management for 1,500+ participants, with Jio Games. 40+ crew.</figcaption></figure>
+<figure><img src="img/more/viz-crowd.jpg" alt="A full tent of students at the Vizphoria fest" loading="lazy"><figcaption><b>Vizphoria, Atria University</b>Cricket, badminton, a bike display, prizes and a DJ night.</figcaption></figure>
+<figure><img src="img/more/sh-track.jpg" alt="Sprinters leaving the blocks" loading="lazy"><figcaption><b>Shaurya, IIT Kharagpur</b>A sports fest with 30+ competitions, from athletics to chess.</figcaption></figure>
+<figure><img src="img/more/cast-finals.jpg" alt="Campus Clash India grand finals broadcast graphic" loading="lazy"><figcaption><b>Live broadcast</b>Casters, standings and highlights for the Campus Clash India finals.</figcaption></figure></div>
+<h2>Websites</h2><div class="g" style="--n:2;--r:16/7">
+<figure><img src="img/more/aamore-hero.jpg" alt="Aamoré website with a cut mango and the headline The King of Fruits" loading="lazy"><figcaption><b>Aamoré</b>Brand identity, online store and marketing design for a mango brand.</figcaption></figure>
+<figure><img src="img/more/deepmala.jpg" alt="Deepmala website home page" loading="lazy"><figcaption><b>Deepmala</b>Website and brand identity for a natural foods brand.</figcaption></figure></div>
+<h2>Design</h2><div class="g keep" style="--n:3;--r:4/5">
+<figure><img src="img/more/pc.jpg" alt="Poster for a gaming PC" loading="lazy"><figcaption><b>Digital Era</b>Product poster</figcaption></figure>
+<figure><img src="img/more/drink.jpg" alt="Diwali poster with three fruit drinks" loading="lazy"><figcaption><b>Cloud 9</b>Festive creative</figcaption></figure>
+<figure><img src="img/more/acid.jpg" alt="Poster for an oversized acid wash T-shirt" loading="lazy"><figcaption><b>TSTYL</b>Fashion campaign</figcaption></figure></div>
+<h2>Tech and growth</h2><ul class="rows"><li><b>Zordie AI</b><span>An AI agent that reads and screens resumes.</span></li><li><b>Playtplus</b><span>Go-to-market plan and user acquisition.</span></li><li><b>Zazen Systems</b><span>Go-to-market, marketing and digital distribution.</span></li><li><b>eSmaash College Rumble</b><span>Managing partner for the tournament.</span></li></ul>
+<div class="bk"><a class="b" href="#brief">Ask us about one</a><a class="b k" href="#top">Back to the main site</a></div>
+</section>
+
+<script src="lib/three.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
